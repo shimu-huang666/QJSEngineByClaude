@@ -3,7 +3,19 @@
     "allow": [
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit -m 'feat: 创建 QJSEngine 示例项目，演示 C++ 调用 JS 脚本 *)"
+      "Bash(git commit -m 'feat: 创建 QJSEngine 示例项目，演示 C++ 调用 JS 脚本 *)",
+      "Bash(git rm *)",
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(git config *)",
+      "Bash(mkdir -p ~/.git-hooks)",
+      "Bash(chmod +x ~/.git-hooks/pre-commit)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\admin"
     ]
   }
 }

@@ -3,8 +3,10 @@
 
 #include <QWidget>
 
-class QTextEdit;
-class QPushButton;
+QT_BEGIN_NAMESPACE
+namespace Ui { class Widget; }
+QT_END_NAMESPACE
+
 class ScriptApi;
 
 class Widget : public QWidget
@@ -23,8 +25,7 @@ private slots:
     void onLogMessage(const QString &text);
 
 private:
-    QTextEdit *m_textEdit;
-    QPushButton *m_button;
+    Ui::Widget *ui;
     ScriptApi *m_scriptApi;
 };
 

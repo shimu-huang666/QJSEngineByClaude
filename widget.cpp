@@ -1,17 +1,18 @@
 #include "widget.h"
+#include "ui_widget.h"
 #include "scriptapi.h"
 
-#include <QVBoxLayout>
-#include <QPushButton>
-#include <QTextEdit>
 #include <QFile>
 #include <QJSEngine>
 #include <QJSValue>
-#include <QMessageBox>
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
+    , ui(new Ui::Widget)
 {
+    // 初始化 UI（从 .ui 文件加载界面）
+    ui->setupUi(this);
+
     // 创建 ScriptApi 实例，用于暴露给 JS
     m_scriptApi = new ScriptApi(this);
 
@@ -19,31 +20,20 @@ Widget::Widget(QWidget *parent)
     connect(m_scriptApi, &ScriptApi::logMessage,
             this, &Widget::onLogMessage);
 
-    // 创建界面
-    m_button = new QPushButton(tr("运行 script.js"));
-    m_textEdit = new QTextEdit;
-    m_textEdit->setReadOnly(true);
-
-    QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->addWidget(m_button);
-    layout->addWidget(m_textEdit);
-
     // 连接按钮点击信号
-    connect(m_button, &QPushButton::clicked,
+    connect(ui->runButton, &QPushButton::clicked,
             this, &Widget::onRunScript);
-
-    setWindowTitle(tr("QJSEngine 示例 - C++ 调用 JS 脚本"));
-    resize(500, 350);
 }
 
 Widget::~Widget()
 {
+    delete ui;
 }
 
 void Widget::onRunScript()
 {
-    m_textEdit->clear();
-    m_textEdit->append(tr("=== 开始执行 JS 脚本 ===\n"));
+    ui->textEdit->clear();
+    ui->textEdit->append(tr("=== 开始执行 JS 脚本 ===\n"));
 
     // 1. 创建 QJSEngine 实例
     // QJSEngine 是一个独立的 JavaScript 引擎，不依赖 QML，
@@ -62,8 +52,8 @@ void Widget::onRunScript()
     // 4. 读取 script.js 文件
     QFile scriptFile("script.js");
     if (!scriptFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        m_textEdit->append(tr("错误：无法打开 script.js 文件！"));
-        m_textEdit->append(tr("请确保 script.js 在程序运行目录下。"));
+        ui->textEdit->append(tr("错误：无法打开 script.js 文件！"));
+        ui->textEdit->append(tr("请确保 script.js 在程序运行目录下。"));
         return;
     }
     QString scriptCode = QString::fromUtf8(scriptFile.readAll());
@@ -76,15 +66,15 @@ void Widget::onRunScript()
 
     // 6. 检查执行结果
     if (result.isError()) {
-        m_textEdit->append(tr("JS 执行出错：%1").arg(result.toString()));
+        ui->textEdit->append(tr("JS 执行出错：%1").arg(result.toString()));
     } else {
-        m_textEdit->append(tr("\n=== 脚本执行完成 ==="));
-        m_textEdit->append(tr("JS 返回值：%1").arg(result.toString()));
+        ui->textEdit->append(tr("\n=== 脚本执行完成 ==="));
+        ui->textEdit->append(tr("JS 返回值：%1").arg(result.toString()));
     }
 }
 
 void Widget::onLogMessage(const QString &text)
 {
     // 将 ScriptApi 的日志显示到文本框
-    m_textEdit->append(tr("[JS] %1").arg(text));
+    ui->textEdit->append(tr("[JS] %1").arg(text));
 }

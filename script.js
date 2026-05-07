@@ -8,3 +8,4 @@ let result = api.add(10, 20);
 api.log("计算完成，10 + 20 = " + result);
 
 result;
+

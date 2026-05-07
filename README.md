@@ -39,5 +39,6 @@ scriptapi.h
 tutorial.md
 widget.cpp
 widget.h
+widget.ui
 ```
 <!-- /AUTO-GENERATED -->
