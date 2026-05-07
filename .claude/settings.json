@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'feat: 创建 QJSEngine 示例项目，演示 C++ 调用 JS 脚本 *)"
+    ]
+  }
+}
