@@ -1,5 +1,0 @@
-D:/Qtpros/Qt/QJSEngineByClaude/build/Qt_6_11_MinGW-Debug/CMakeFiles/QJSEngineDemo.dir
-D:/Qtpros/Qt/QJSEngineByClaude/build/Qt_6_11_MinGW-Debug/CMakeFiles/edit_cache.dir
-D:/Qtpros/Qt/QJSEngineByClaude/build/Qt_6_11_MinGW-Debug/CMakeFiles/rebuild_cache.dir
-D:/Qtpros/Qt/QJSEngineByClaude/build/Qt_6_11_MinGW-Debug/CMakeFiles/QJSEngineDemo_autogen_timestamp_deps.dir
-D:/Qtpros/Qt/QJSEngineByClaude/build/Qt_6_11_MinGW-Debug/CMakeFiles/QJSEngineDemo_autogen.dir
