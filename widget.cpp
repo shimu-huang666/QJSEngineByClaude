@@ -187,7 +187,7 @@ void Widget::onRunLesson2()
 
     // 读取嵌套属性：report.summary.total
     int total = report.property("summary").property("total").toInt();
-    double avg = report.property("summary").property("average").toDouble();
+    double avg = report.property("summary").property("average").toNumber();
     ui->textEdit->append(tr("report.summary.total = %1").arg(total));
     ui->textEdit->append(tr("report.summary.average = %1").arg(avg));
 
