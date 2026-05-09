@@ -29,3 +29,12 @@ add_custom_command(TARGET QJSEngineByClaude POST_BUILD
         "$<TARGET_FILE_DIR:QJSEngineByClaude>/script.js"
     COMMENT "Copying script.js to build directory"
 )
+
+# 将 lesson2.js 拷贝到构建目录
+set(LESSON2_FILE "${CMAKE_CURRENT_SOURCE_DIR}/lesson2.js")
+add_custom_command(TARGET QJSEngineByClaude POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${LESSON2_FILE}"
+        "$<TARGET_FILE_DIR:QJSEngineByClaude>/lesson2.js"
+    COMMENT "Copying lesson2.js to build directory"
+)

@@ -32,6 +32,7 @@
 .gitignore
 .qtcreator/CMakeLists.txt.user
 CMakeLists.txt
+lesson2.js
 main.cpp
 script.js
 scriptapi.cpp

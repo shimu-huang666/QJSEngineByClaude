@@ -20,9 +20,11 @@ public:
 private slots:
     // 按钮点击时执行 JS 脚本
     void onRunScript();
+    void onRunLesson2();
 
     // 接收 ScriptApi 的 log 信号，显示到界面
     void onLogMessage(const QString &text);
+
 
 private:
     Ui::Widget *ui;

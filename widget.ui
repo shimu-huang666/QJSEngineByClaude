@@ -11,13 +11,20 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>QJSEngine 示例 - C++ 调用 JS 脚本</string>
+   <string>QJSEngine 示例 - C++/JS 双向交互</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QPushButton" name="runButton">
      <property name="text">
-      <string>运行 script.js</string>
+      <string>Lesson 1: 基础调用</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="lesson2Button">
+     <property name="text">
+      <string>Lesson 2: 双向数据交互</string>
      </property>
     </widget>
    </item>
